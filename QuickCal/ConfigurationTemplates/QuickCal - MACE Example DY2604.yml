@@ -5,10 +5,13 @@
 ### Global definitions ###
 
 # Output directory for calibration results.
-output_directory: "D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation"
+output_directory: "*****SET THIS TO YOUR OUTPUT DIRECTORY. THIS MUST BE AN EXISTING FOLDER*****"
 
 # Full path to the CTD file (Sea-Bird .cnv or CastAway .csv).
-default_ctd: "D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/CTD064processed.cnv"
+default_ctd: "X:/RACE_MACE/Surveys/DY2604/calibration/Aug 6/CTD/CTD064processed.cnv"
+
+# Input directory where all raw files exist. Entire path can be included in file specification, or default to this entry.
+raw_input_directory: "Y:/MACE_Acoustic2/DY2604/ek80/reprocessed-cw/" # IF MAPPED DIFFERENTLY< POINT THIS TO YOUR MACE_Acoustic2 DRIVE
 
 # The only default environmental setting we are using.
 environment_settings:
@@ -48,7 +51,7 @@ channels:
   # Channel ID.
   - id: "WBT 998500-15 ES18-11mk2_1"
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T153400cw.raw']
+    raw_files: ['DY2604-Cal-D20260806-T153400cw.raw']
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
@@ -57,7 +60,7 @@ channels:
   # Channel ID.
   - id: "WBT 978217-15 ES38-7_1"
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T151057cw.raw']
+    raw_files: ['DY2604-Cal-D20260806-T151057cw.raw']
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
@@ -66,7 +69,7 @@ channels:
   # Channel ID.
   - id: "WBT 978213-15 ES70-7C_1"
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T144900cw.raw', 'D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T145909cw.raw', 'D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T144603cw.raw']
+    raw_files: ['DY2604-Cal-D20260806-T144900cw.raw', 'DY2604-Cal-D20260806-T145909cw.raw', 'DY2604-Cal-D20260806-T144603cw.raw']
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
@@ -75,7 +78,7 @@ channels:
   # Channel ID.
   - id: "WBT 976714-15 ES120-7C_1"
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T145942cw.raw']
+    raw_files: ['DY2604-Cal-D20260806-T145942cw.raw']
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
@@ -84,7 +87,7 @@ channels:
   # Channel ID.
   - id: "WBT 978208-15 ES200-7C_1"
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T152129cw.raw', 'D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T152301cw.raw', 'D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/presentation/data/DY2604-Cal-D20260806-T153303cw.raw']
+    raw_files: ['DY2604-Cal-D20260806-T152129cw.raw', 'DY2604-Cal-D20260806-T152301cw.raw', 'DY2604-Cal-D20260806-T153303cw.raw']
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.

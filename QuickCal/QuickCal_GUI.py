@@ -22,6 +22,7 @@ from matplotlib.patches import Circle
 import matplotlib.patches as patches
 from scipy import optimize
 from scipy.signal import argrelextrema
+from matplotlib.pyplot import figure
 
 # Try imports - handle gracefully if running in environment without them for UI testing
 try:
@@ -35,7 +36,6 @@ try:
         from echolab2.instruments import echosounder
         from echolab2.plotting.matplotlib import echogram
         from echolab2.processing import line, grid, integration
-    from matplotlib.pyplot import figure, show
 except ImportError as e:
     print(f"Warning: Critical dependencies missing ({e}). GUI will load but calibration will fail.")
 
@@ -2907,7 +2907,7 @@ class QuickCalGUI:
             messagebox.showwarning("Warning", "No channels defined.")
             return
 
-        temp_path = os.path.join(self.output_dir, "_gui_temp_config_ev_avo.yaml")
+        temp_path = os.path.join(self.output_dir.get(), "_gui_temp_config_ev_avo.yaml")
         with open(temp_path, 'w') as f:
             yaml.safe_dump(config, f, sort_keys=False, default_flow_style=False)
 

@@ -1,0 +1,137 @@
+##### Configuration file for QuickCal tool #####
+
+# Configured for NOAAS Oscar Dyson EK80 Installation, Summer 2026
+
+# Before using this file, under "Global definitions":
+#
+#   1. Set the output_directory to an existing folder for the calibration results to be written
+#   2. Set default_ctd to the CTD file, using the complete path and file name of the .cnv (SBE) or .csv (CastAway) file
+#   3. If all of the raw files are or will be in the same directory, set  raw_input_directory
+#
+# Under "Channel definitions and parameters":
+#   4. For each channel, set the sphere_range to the range of the sphere from the transducer face
+#   5. For each channel, add the appropriate raw files, or use '*.raw' to include the entire directory
+#   6. If necessary, make any additional channel specific modifications
+#
+
+### Global definitions ###
+
+# Output directory for calibration results.
+output_directory: "C:/SET ME TO YIOUR OUTPUT DIRECTORY"
+
+# Full path to the CTD file (Sea-Bird .cnv or CastAway .csv).
+default_ctd: "C:/SET THIS TO THE .CNV FILE FOR THE CTD CAST INCLUDE FULL PATH"
+
+# Input directory where all raw files exist. Entire path can be included in file specification, or default to this entry.
+raw_input_directory: "C:/SET THIS TO THE RAW FILE DIRECTORY" # IF MAPPED DIFFERENTLY< POINT THIS TO YOUR MACE_Acoustic2 DRIVE
+
+# The only default environmental setting we are using.
+environment_settings:
+  transducer_depth: 9.15
+
+# Default sphere size in millimeters; channel-specific values override this.
+default_sphere_size: 38.1
+# Default sphere material; channel-specific values override this.
+default_sphere_material: "Tungsten carbide"
+# Allowed +/- range around each channel's sphere_range, in meters.
+sphere_range_tolerance: 1.0
+# Allowed +/- target strength window around the calculated reference TS.
+sphere_ts_tolerance: 1
+
+# Global single target detection parameters; channel-specific overrides win.
+detection_parameters:
+  # Pulse length determination level (dB below the pulse peak).
+  PLDL: 6.0
+  # Maximum normalized pulse length allowed for accepted targets.
+  maxNormPulseLen: 1.5
+  # Minimum normalized pulse length allowed for accepted targets.
+  minNormPulseLen: 0.1
+  # Maximum beam compensation value allowed for accepted targets.
+  maxBeamComp: 0.1
+  # Maximum alongship angle standard deviation for accepted targets.
+  maxSDalong: 0.6
+  # Maximum athwartship angle standard deviation for accepted targets.
+  maxSDathwart: 0.6
+  # Minimum target strength (dB) retained during target detection.
+  min_threshold: -50.0
+  # Maximum target strength (dB) retained during target detection.
+  max_threshold: 0
+
+### Channel definitions and parameters ###
+
+channels:
+  # Channel ID.
+  - id: "WBT 998500-15 ES18-11mk2_1"
+    # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
+    raw_files: []
+    # Sphere range in meters during on-axis collection.
+    sphere_range: 30
+    # Sphere size in millimeters.
+    sphere_size: 38.1
+
+  # Channel ID.
+  - id: "WBT 978217-15 ES38-7_1"
+    # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
+    raw_files: []
+    # Sphere range in meters during on-axis collection.
+    sphere_range: 30
+    # Sphere size in millimeters.
+    sphere_size: 38.1
+
+  # Channel ID.
+  - id: "WBT 978213-15 ES70-7C_1"
+    # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
+    raw_files: []
+    # Sphere range in meters during on-axis collection.
+    sphere_range: 30
+    # Sphere size in millimeters.
+    sphere_size: 38.1
+
+  # Channel ID.
+  - id: "WBT 976714-15 ES120-7C_1"
+    # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
+    raw_files: []
+    # Sphere range in meters during on-axis collection.
+    sphere_range: 30
+    # Sphere size in millimeters.
+    sphere_size: 38.1
+
+  # Channel ID.
+  - id: "WBT 978208-15 ES200-7C_1"
+    # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
+    raw_files: []
+    # Sphere range in meters during on-axis collection.
+    sphere_range: 30
+    # Sphere size in millimeters.
+    sphere_size: 38.1
+    # Channel-specific single target detection parameter overrides.
+
+  # Channel ID.
+  - id: "WBT 978208-15 ES200-7C_1"
+    # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
+    raw_files: []
+    # Sphere range in meters during on-axis collection.
+    sphere_range: 30
+    # Sphere size in millimeters.
+    sphere_size: 38.1
+    # Channel-specific single target detection parameter overrides.
+  
+# Channel ID.
+  - id: "WBT 976726-15 ES333-7C_1"
+    # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
+    raw_files: []
+    # Sphere range in meters during on-axis collection.
+    sphere_range: 40
+    # Sphere size in millimeters.
+    sphere_size: 22.0
+    # Explicit minimum target strength override in dB.
+    min_ts: -38.0
+    # Explicit maximum target strength override in dB.
+    max_ts: -25.0
+    # Channel-specific single target detection parameter overrides.
+    detection_parameters:
+      # Maximum beam compensation value allowed for accepted targets.
+      maxBeamComp: 0.25
+      maxSDalong: 1.0
+      # Maximum athwartship angle standard deviation for accepted targets.
+      maxSDathwart: 1.0

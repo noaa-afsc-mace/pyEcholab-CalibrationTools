@@ -10,7 +10,7 @@ calibration_mode: "avo"
 #   <output_directory>/avo_output/
 # This replaces figure_folder from AVO.ini.
 # Output directory for calibration results.
-output_directory: "D:/MACE-repos/pyEcholab-CalibrationTools/QuickCal/CalCompare/avo"
+output_directory: "*****SET THIS TO YOUR OUTPUT DIRECTORY. THIS MUST BE AN EXISTING FOLDER*****"
 
 # The only default environmental setting we are using.
 environment_settings:
@@ -62,12 +62,12 @@ avo_settings:
 channels:
   - id: "GPT 009072067bdf-1 ES38B_ES"
     raw_files:
-      - 'G:/AVO/Calibration - Logsheets - Quick Checks/2026/Alaska Knight/calibration- july 5/RawFiles/AKN-D20260705-T213421.raw'
-      - 'G:/AVO/Calibration - Logsheets - Quick Checks/2026/Alaska Knight/calibration- july 5/RawFiles/AKN-D20260705-T220842.raw'
+      - 'X:/RACE_MACE/Projects/AVO/Calibration - Logsheets - Quick Checks/2026/Alaska Knight/calibration- july 5/RawFiles/AKN-D20260705-T213421.raw'
+      - 'X:/RACE_MACE/Projects/AVO/Calibration - Logsheets - Quick Checks/2026/Alaska Knight/calibration- july 5/RawFiles/AKN-D20260705-T220842.raw'
     sphere_range: 28
 
   - id: "GPT 00907205cab9-1 ES120-7C_ES"
     raw_files:
-      - 'G:/AVO/Calibration - Logsheets - Quick Checks/2026/Alaska Knight/calibration- july 5/RawFiles/AKN-D20260705-T213421.raw'
-      - 'G:/AVO/Calibration - Logsheets - Quick Checks/2026/Alaska Knight/calibration- july 5/RawFiles/AKN-D20260705-T220842.raw'
+      - 'X:/RACE_MACE/Projects/AVO/Calibration - Logsheets - Quick Checks/2026/Alaska Knight/calibration- july 5/RawFiles/AKN-D20260705-T213421.raw'
+      - 'X:/RACE_MACE/Projects/AVO/Calibration - Logsheets - Quick Checks/2026/Alaska Knight/calibration- july 5/RawFiles/AKN-D20260705-T220842.raw'
     sphere_range: 28
