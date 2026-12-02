@@ -17,13 +17,13 @@
 ### Global definitions ###
 
 # Output directory for calibration results.
-output_directory: "C:/SET ME TO YIOUR OUTPUT DIRECTORY"
+output_directory: "C:/SET ME TO YOUR OUTPUT DIRECTORY"
 
 # Full path to the CTD file (Sea-Bird .cnv or CastAway .csv).
 default_ctd: "C:/SET THIS TO THE .CNV FILE FOR THE CTD CAST INCLUDE FULL PATH"
 
 # Input directory where all raw files exist. Entire path can be included in file specification, or default to this entry.
-raw_input_directory: "C:/SET THIS TO THE RAW FILE DIRECTORY" # IF MAPPED DIFFERENTLY< POINT THIS TO YOUR MACE_Acoustic2 DRIVE
+raw_input_directory: "C:/SET THIS TO THE RAW FILE DIRECTORY"
 
 # The only default environmental setting we are using.
 environment_settings:
@@ -105,18 +105,8 @@ channels:
     # Sphere size in millimeters.
     sphere_size: 38.1
     # Channel-specific single target detection parameter overrides.
-
-  # Channel ID.
-  - id: "WBT 978208-15 ES200-7C_1"
-    # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: []
-    # Sphere range in meters during on-axis collection.
-    sphere_range: 30
-    # Sphere size in millimeters.
-    sphere_size: 38.1
-    # Channel-specific single target detection parameter overrides.
   
-# Channel ID.
+  # Channel ID.
   - id: "WBT 976726-15 ES333-7C_1"
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
     raw_files: []

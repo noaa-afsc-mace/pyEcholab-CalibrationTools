@@ -1,6 +1,18 @@
 ##### Configuration file for QuickCal tool #####
 
-# Before using this file, set the CTD file, channel sphere ranges, and raw file paths.
+# Configured for NOAAS Oscar Dyson EK80 Installation, Summer 2026
+
+# Before using this file, under "Global definitions":
+#
+#   1. Set the output_directory to an existing folder for the calibration results to be written
+#   2. Set default_ctd to the CTD file, using the complete path and file name of the .cnv (SBE) or .csv (CastAway) file
+#   3. If all of the raw files are or will be in the same directory, set  raw_input_directory
+#
+# Under "Channel definitions and parameters":
+#   4. For each channel, set the sphere_range to the range of the sphere from the transducer face
+#   5. For each channel, add the appropriate raw files, or use '*.raw' to include the entire directory
+#   6. If necessary, make any additional channel specific modifications
+#
 
 ### Global definitions ###
 
@@ -11,7 +23,7 @@ output_directory: "*****SET THIS TO YOUR OUTPUT DIRECTORY. THIS MUST BE AN EXIST
 default_ctd: "X:/RACE_MACE/Surveys/DY2604/calibration/Aug 6/CTD/CTD064processed.cnv"
 
 # Input directory where all raw files exist. Entire path can be included in file specification, or default to this entry.
-raw_input_directory: "Y:/MACE_Acoustic2/DY2604/ek80/reprocessed-cw/" # IF MAPPED DIFFERENTLY< POINT THIS TO YOUR MACE_Acoustic2 DRIVE
+raw_input_directory: "Y:/MACE_Acoustic2/DY2604/ek80/reprocessed-cw/" # IF MAPPED DIFFERENTLY, POINT THIS TO YOUR MACE_Acoustic2 DRIVE
 
 # The only default environmental setting we are using.
 environment_settings:
