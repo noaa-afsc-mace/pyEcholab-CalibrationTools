@@ -93,18 +93,25 @@ A folder called `calibration_output` will be created in the specified output dir
 
 The results of the calibration will be saved in the form of a channel-by-channel CSV file. The datetime in the file name will indicate when the calibration was run and is not related to the time of the data collection. The columns of the CSV file are:
 
+* `calibration_id`: Unique timestamp to the calibration matching the original output filename
+* `frequency`: Channel frequency
 * `channel_id`: EK80 channel ID, containing the transceiver and transducer information
+* `on_axis_start_time`: Time of first on-axis ping included
+* `on_axis_end_time`: Time of last on-axis ping included
 * `sphere_size`: Diameter in mm of the calibration sphere
+* `pulse_duration`: Pulse duration in ms
+* `sound_speed`: Sound speed in m/s
+* `absorption_coefficient`: Absorption coefficient in dB/m
+* `ping_count`: Number of pings included (i.e., number of single target detections)
+* `reference_ts`: Expected target strength of the sphere
 * `observed_ts`: Observed mean target strength of the detected sphere targets
 * `observed_ts_std`: Target strength standard deviation of the detected sphere targets
-* `reference_ts`: Expected target strength of the sphere
 * `target_range_m`: Observed mean range of the detected sphere targets
-* `observed_nasc`: Observed NASC of the integration window around the sphere targets
 * `reference_nasc`: Expected NASC of the integration window around the sphere targets
-* `ping_count`: Number of pings included (i.e., number of single target detections)
-* **`calc_ts_gain`: Calculated gain**
-* **`sa_correction`: Calculated sA correction**
-* `new_sv_gain`: Calculated Sv gain (`calc_ts_gain` + `sa_correction`)
+* `observed_nasc`: Observed NASC of the integration window around the sphere targets
+* **`gain`: Calculated gain** (To be inserted into .ecs file)
+* **`sa_correction`: Calculated sA correction** (To be inserted into .ecs file)
+* `calc_sv_gain`: Calculated Sv gain (`gain` + `sa_correction`)
 * `files_used`: List of raw files included in calibration
 
 ### `CalibrationSummary_DXXXXXX-TXXXXXX.yml`
