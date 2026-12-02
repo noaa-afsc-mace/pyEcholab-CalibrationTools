@@ -1344,26 +1344,27 @@ class EchosounderCalibration:
             if len(d_sv_on_axis.ping_time) > 0
             else None
         )
-
+        timestamp = datetime.now().strftime("D%m%d%y-T%H%M%S")
         return {
+            'calibration_id':timestamp,
             'frequency': round(_scalar_at(self.cal.frequency) / 1000.0, 3),
             'channel_id': self.channel_id,
             'on_axis_start_time': on_axis_start_time,
             'on_axis_end_time': on_axis_end_time,
             'sphere_size': self.sphere_size,
             'pulse_duration': round(_scalar_at(self.cal.pulse_duration) * 1000.0, 4),
-            'sound_speed_ts': float(self.sound_speed),
+            'sound_speed': float(self.sound_speed),
             'absorption_coefficient': float(_scalar_at(self.cal.absorption_coefficient)),
+            'ping_count': len(d_sv_on_axis.ping_time),
+            'reference_ts': ref_ts,
             'observed_ts': observed_ts,
             'observed_ts_std': observed_ts_std,
-            'reference_ts': ref_ts,
             'target_range_m': mean_range,
-            'observed_nasc': obs_nasc,
             'reference_nasc': ref_nasc,
-            'ping_count': len(d_sv_on_axis.ping_time),
-            'calc_ts_gain': calc_gain,
+            'observed_nasc': obs_nasc,
+            'gain': calc_gain,
             'sa_correction': sa_corr,
-            'new_sv_gain': new_sv_gain,
+            'calc_sv_gain': new_sv_gain,
             'files_used': ", ".join(self.raw_files)
         }
 
@@ -1436,7 +1437,7 @@ def run_batch_calibration(config_path, do_plot=True):
 
     if all_results:
         df = pd.DataFrame(all_results)
-        timestamp = datetime.now().strftime("D%m%d%y-T%H%M%S")
+        timestamp = str(df.iloc[0]['calibration_id'])
         csv_path = os.path.join(base_dir, f"CalibrationSummary_{timestamp}.csv")
         yaml_path = os.path.join(base_dir, f"CalibrationSummary_{timestamp}.yml")
         df.to_csv(csv_path, index=False)
