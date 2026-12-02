@@ -2047,6 +2047,7 @@ class QuickCalGUI:
         self.manual_sal = tk.DoubleVar(value=35.0)
         self.manual_c = tk.DoubleVar(value=1500.0)
         self.transducer_depth = tk.DoubleVar(value=9.15)
+        self.end_depth = tk.DoubleVar(value=50.0)
         
         # Detection Parameters
         self.det_PLDL = tk.DoubleVar(value=6)
@@ -2268,8 +2269,8 @@ class QuickCalGUI:
 
         end_depth_frame = ttk.Frame(calc_frame)
         end_depth_frame.pack(fill=tk.X, pady=5)
-        ttk.Label(end_depth_frame, text="End Depth (m):").pack(side=tk.LEFT)
-        end_depth_var = tk.DoubleVar(value=50.0)
+        ttk.Label(end_depth_frame, text="End Depth (m, transducer depth + sphere range):").pack(side=tk.LEFT)
+        end_depth_var = tk.DoubleVar(value=self.end_depth.get())
         ttk.Entry(end_depth_frame, textvariable=end_depth_var, width=10).pack(side=tk.LEFT, padx=5)
         ttk.Button(
             calc_frame,
@@ -2292,6 +2293,7 @@ class QuickCalGUI:
         ttk.Entry(manual_grid, textvariable=self.manual_c, width=10).grid(row=2, column=1, sticky='w', padx=5, pady=2)
 
         def save_and_close():
+            self.end_depth.set(end_depth_var.get())
             self.update_env_status_label()
             env_popup.destroy()
 
