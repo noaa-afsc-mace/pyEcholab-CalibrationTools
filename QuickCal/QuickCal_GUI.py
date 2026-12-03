@@ -1,6 +1,5 @@
 import copy
 import io
-import json
 import os
 import re
 import warnings
@@ -307,7 +306,15 @@ def _yaml_scalar(value):
         return "null"
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return str(value)
-    return json.dumps(str(value), ensure_ascii=False)
+    # Let PyYAML choose plain scalars where they are safe (for example,
+    # paths, filenames, and "Tungsten carbide"), while still quoting values
+    # that could otherwise be interpreted as another YAML type.
+    serialized = yaml.safe_dump(
+        str(value),
+        default_flow_style=True,
+        allow_unicode=True,
+    ).rstrip()
+    return serialized.removesuffix("\n...")
 
 
 def _yaml_single_quoted(value):
@@ -426,13 +433,12 @@ def _format_channel_block(channel, include_avo_settings):
 
     lines = []
     _append_commented_list_item_scalar(lines, "id", channel.get("id", ""), "Channel ID.", indent=2)
-    _append_commented_inline_list(
+    _append_commented_block_list(
         lines,
         "raw_files",
         channel.get("raw_files", []),
         "Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.",
         indent=4,
-        quoted=True,
     )
     _append_commented_scalar(
         lines,
@@ -560,19 +566,11 @@ def format_saved_config_yaml(config):
     lines = [
         "##### Configuration file for QuickCal tool #####",
         "",
-        "# Before using this file, set the CTD file, channel sphere ranges, and raw file paths.",
+        "# Before using this file, set the output directory, CTD file, channel sphere ranges, and raw file paths.",
         "",
         "### Global definitions ###",
         "",
     ]
-    if config.get("raw_input_directory"):
-        _append_commented_scalar(
-            lines,
-            "raw_input_directory",
-            config.get("raw_input_directory", ""),
-            "Base folder containing raw data files. Channels can specify file basenames.",
-        )
-        lines.append("")
     _append_commented_scalar(
         lines,
         "output_directory",
@@ -587,6 +585,14 @@ def format_saved_config_yaml(config):
         "Full path to the CTD file (Sea-Bird .cnv or CastAway .csv).",
     )
     lines.append("")
+    if config.get("raw_input_directory"):
+        _append_commented_scalar(
+            lines,
+            "raw_input_directory",
+            config.get("raw_input_directory", ""),
+            "Input directory where all raw files exist. Entire paths can also be used in channel file specifications.",
+        )
+        lines.append("")
     if config.get("bad_data_regions_file"):
         _append_commented_scalar(
             lines,
@@ -595,6 +601,15 @@ def format_saved_config_yaml(config):
             "Optional bad data regions file (.evr) to exclude corrupted or noisy time windows.",
         )
         lines.append("")
+    environment_settings = config.get("environment_settings", {}) or {}
+    _append_comment(lines, "The default environmental settings used for calibration.")
+    if environment_settings:
+        lines.append("environment_settings:")
+        for field_key, field_value in environment_settings.items():
+            lines.append(f"  {field_key}: {_yaml_scalar(field_value)}")
+    else:
+        lines.append("environment_settings: {}")
+    lines.append("")
     _append_commented_scalar(
         lines,
         "default_sphere_size",
@@ -621,13 +636,6 @@ def format_saved_config_yaml(config):
     )
     _append_commented_block_mapping(
         lines,
-        "environment_settings",
-        config.get("environment_settings", {}),
-        "Environment values and transducer depth used for CTD averaging.",
-    )
-    lines.append("")
-    _append_commented_block_mapping(
-        lines,
         "detection_parameters",
         config.get("detection_parameters", {}),
         "Global single target detection parameters; channel-specific overrides win.",
@@ -646,6 +654,52 @@ def format_saved_config_yaml(config):
             lines.append("")
         lines.pop()
     return "\n".join(lines) + "\n"
+
+
+def _config_for_yaml_round_trip(config):
+    """Return the configuration shape intentionally represented in saved YAML."""
+    normalized = copy.deepcopy(config)
+    is_avo = normalize_calibration_mode(config.get("calibration_mode")) == CONFIG_MODE_AVO
+
+    # Empty optional values are deliberately omitted by the human-readable
+    # formatter so the result matches the configuration template.
+    if is_avo or not normalized.get("bad_data_regions_file"):
+        normalized.pop("bad_data_regions_file", None)
+    if not normalized.get("raw_input_directory"):
+        normalized.pop("raw_input_directory", None)
+
+    if is_avo:
+        normalized["avo_settings"] = merge_avo_settings(normalized.get("avo_settings", {}))
+
+    for channel in normalized.get("channels", []) or []:
+        for key in (
+            "sphere_size",
+            "sphere_material",
+            "sphere_ts_tolerance",
+            "min_ts",
+            "max_ts",
+            "bad_data_regions_file",
+        ):
+            if channel.get(key) in (None, ""):
+                channel.pop(key, None)
+        if not channel.get("detection_parameters"):
+            channel.pop("detection_parameters", None)
+
+    return normalized
+
+
+def serialize_config_yaml(config):
+    """Format configuration YAML and verify that it survives a reload."""
+    serialized = format_saved_config_yaml(config)
+    reloaded = yaml.safe_load(serialized) or {}
+    expected = _config_for_yaml_round_trip(config)
+
+    if reloaded != expected:
+        raise ValueError(
+            "Formatted YAML did not round-trip to the same configuration data."
+        )
+
+    return serialized
 
 
 def expand_raw_files(files, input_dir=None):
@@ -1347,6 +1401,8 @@ class EchosounderCalibration:
         timestamp = datetime.now().strftime("D%m%d%y-T%H%M%S")
         return {
             'calibration_id':timestamp,
+            'latitude':self.lat,
+            'longitude':self.lon,
             'frequency': round(_scalar_at(self.cal.frequency) / 1000.0, 3),
             'channel_id': self.channel_id,
             'on_axis_start_time': on_axis_start_time,
@@ -1445,7 +1501,7 @@ def run_batch_calibration(config_path, do_plot=True):
 
         try:
             with open(yaml_path, 'w') as file_handle:
-                yaml.safe_dump(config, file_handle, sort_keys=False, default_flow_style=False)
+                file_handle.write(serialize_config_yaml(config))
             print(f"Configuration saved to {yaml_path}")
         except Exception as e:
             print(f"Error saving configuration: {e}")
@@ -2895,7 +2951,7 @@ class QuickCalGUI:
         try:
             config = self.generate_config_dict()
             with open(path, 'w') as f:
-                f.write(format_saved_config_yaml(config))
+                f.write(serialize_config_yaml(config))
             print(f"Saved configuration to {path}")
         except Exception as e:
             messagebox.showerror("Save Error", str(e))

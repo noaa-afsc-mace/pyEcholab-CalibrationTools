@@ -2,28 +2,28 @@
 
 # Configured for NOAAS Oscar Dyson EK80 Installation, Summer 2026
 
-# Before using this file, under "Global definitions":
+# Before using this file, under Global definitions:
 #
 #   1. Set the output_directory to an existing folder for the calibration results to be written
 #   2. Set default_ctd to the CTD file, using the complete path and file name of the .cnv (SBE) or .csv (CastAway) file
 #   3. If all of the raw files are or will be in the same directory, set  raw_input_directory
 #
-# Under "Channel definitions and parameters":
+# Under Channel definitions and parameters:
 #   4. For each channel, set the sphere_range to the range of the sphere from the transducer face
-#   5. For each channel, add the appropriate raw files, or use '*.raw' to include the entire directory
+#   5. For each channel, add the appropriate raw files, or use *.raw to include the entire directory
 #   6. If necessary, make any additional channel specific modifications
 #
 
 ### Global definitions ###
 
 # Output directory for calibration results.
-output_directory: "*****SET THIS TO YOUR OUTPUT DIRECTORY. THIS MUST BE AN EXISTING FOLDER*****"
+output_directory: C:/temp
 
 # Full path to the CTD file (Sea-Bird .cnv or CastAway .csv).
-default_ctd: "X:/RACE_MACE/Surveys/DY2604/calibration/Aug 6/CTD/CTD064processed.cnv"
+default_ctd: X:/RACE_MACE/Surveys/DY2604/calibration/Aug 6/CTD/CTD064processed.cnv
 
 # Input directory where all raw files exist. Entire path can be included in file specification, or default to this entry.
-raw_input_directory: "Y:/MACE_Acoustic2/DY2604/ek80/reprocessed-cw/" # IF MAPPED DIFFERENTLY, POINT THIS TO YOUR MACE_Acoustic2 DRIVE
+raw_input_directory: Y:/MACE_Acoustic2/DY2604/ek80/reprocessed-cw/ # IF MAPPED DIFFERENTLY, POINT THIS TO YOUR MACE_Acoustic2 DRIVE
 
 # The only default environmental setting we are using.
 environment_settings:
@@ -32,8 +32,8 @@ environment_settings:
 # Default sphere size in millimeters; channel-specific values override this.
 default_sphere_size: 38.1
 # Default sphere material; channel-specific values override this.
-default_sphere_material: "Tungsten carbide"
-# Allowed +/- range around each channel's sphere_range, in meters.
+default_sphere_material: Tungsten carbide
+# Allowed +/- range around each channels sphere_range, in meters.
 sphere_range_tolerance: 1.0
 # Allowed +/- target strength window around the calculated reference TS.
 sphere_ts_tolerance: 1
@@ -61,45 +61,54 @@ detection_parameters:
 
 channels:
   # Channel ID.
-  - id: "WBT 998500-15 ES18-11mk2_1"
+  - id: WBT 998500-15 ES18-11mk2_1
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['DY2604-Cal-D20260806-T153400cw.raw']
+    raw_files: 
+    - DY2604-Cal-D20260806-T153400cw.raw 
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
     sphere_size: 38.1
 
   # Channel ID.
-  - id: "WBT 978217-15 ES38-7_1"
+  - id: WBT 978217-15 ES38-7_1
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['DY2604-Cal-D20260806-T151057cw.raw']
+    raw_files: 
+    - DY2604-Cal-D20260806-T151057cw.raw
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
     sphere_size: 38.1
 
   # Channel ID.
-  - id: "WBT 978213-15 ES70-7C_1"
+  - id: WBT 978213-15 ES70-7C_1
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['DY2604-Cal-D20260806-T144900cw.raw', 'DY2604-Cal-D20260806-T145909cw.raw', 'DY2604-Cal-D20260806-T144603cw.raw']
+    raw_files: 
+    - DY2604-Cal-D20260806-T144900cw.raw
+    - DY2604-Cal-D20260806-T145909cw.raw
+    - DY2604-Cal-D20260806-T144603cw.raw
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
     sphere_size: 38.1
 
   # Channel ID.
-  - id: "WBT 976714-15 ES120-7C_1"
+  - id: WBT 976714-15 ES120-7C_1
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['DY2604-Cal-D20260806-T145942cw.raw']
+    raw_files: 
+    - DY2604-Cal-D20260806-T145942cw.raw
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
     sphere_size: 38.1
 
   # Channel ID.
-  - id: "WBT 978208-15 ES200-7C_1"
+  - id: WBT 978208-15 ES200-7C_1
     # Raw file(s). Use wildcards like [.../*.raw] to capture all files in a folder.
-    raw_files: ['DY2604-Cal-D20260806-T152129cw.raw', 'DY2604-Cal-D20260806-T152301cw.raw', 'DY2604-Cal-D20260806-T153303cw.raw']
+    raw_files: 
+    - DY2604-Cal-D20260806-T152129cw.raw
+    - DY2604-Cal-D20260806-T152301cw.raw
+    - DY2604-Cal-D20260806-T153303cw.raw
     # Sphere range in meters during on-axis collection.
     sphere_range: 25.85
     # Sphere size in millimeters.
