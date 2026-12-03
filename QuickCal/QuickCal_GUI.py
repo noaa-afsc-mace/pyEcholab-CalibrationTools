@@ -525,6 +525,13 @@ def format_saved_config_yaml(config):
         lines.append("")
         _append_commented_scalar(
             lines,
+            "calibration_area",
+            config.get("calibration_area", ""),
+            "Descriptive name for the calibration area; not used by the calibration calculations.",
+        )
+        lines.append("")
+        _append_commented_scalar(
+            lines,
             "default_ctd",
             config.get("default_ctd", ""),
             "Optional CTD file used to calculate the average sound speed along the transducer-to-sphere path.",
@@ -576,6 +583,13 @@ def format_saved_config_yaml(config):
         "output_directory",
         config.get("output_directory", ""),
         "Output directory for calibration results.",
+    )
+    lines.append("")
+    _append_commented_scalar(
+        lines,
+        "calibration_area",
+        config.get("calibration_area", ""),
+        "Descriptive name for the calibration area; not used by the calibration calculations.",
     )
     lines.append("")
     _append_commented_scalar(
@@ -659,6 +673,7 @@ def format_saved_config_yaml(config):
 def _config_for_yaml_round_trip(config):
     """Return the configuration shape intentionally represented in saved YAML."""
     normalized = copy.deepcopy(config)
+    normalized.setdefault("calibration_area", "")
     is_avo = normalize_calibration_mode(config.get("calibration_mode")) == CONFIG_MODE_AVO
 
     # Empty optional values are deliberately omitted by the human-readable
@@ -1038,8 +1053,10 @@ class EchosounderCalibration:
         sphere_range=21.0,
         detect_config=None,
         raw_input_directory=None,
+        calibration_area="",
     ):
         self.channel_id = channel_id
+        self.calibration_area = calibration_area
         self.raw_input_directory = raw_input_directory
         self.raw_files = self._build_file_list(raw_files, raw_input_directory=raw_input_directory)
         self.ctd_file = ctd_file
@@ -1401,6 +1418,7 @@ class EchosounderCalibration:
         timestamp = datetime.now().strftime("D%m%d%y-T%H%M%S")
         return {
             'calibration_id':timestamp,
+            'calibration_area':self.calibration_area,
             'latitude':self.lat,
             'longitude':self.lon,
             'frequency': round(_scalar_at(self.cal.frequency) / 1000.0, 3),
@@ -1442,6 +1460,7 @@ def run_batch_calibration(config_path, do_plot=True):
     os.makedirs(plots_dir, exist_ok=True)
     
     global_ctd = config.get('default_ctd')
+    calibration_area = config.get('calibration_area', '')
     raw_input_dir = config.get('raw_input_directory')
     env_settings = config.get('environment_settings', {})
     global_sphere = config.get('default_sphere_size', 38.1)
@@ -1474,7 +1493,8 @@ def run_batch_calibration(config_path, do_plot=True):
                     sphere_size=ch_conf.get('sphere_size', global_sphere),
                     sphere_mat=ch_conf.get('sphere_material', global_sphere_mat),
                     detect_config=ch_detect,
-                    raw_input_directory=raw_input_dir
+                    raw_input_directory=raw_input_dir,
+                    calibration_area=calibration_area,
                 )
                 cal_session.load_data()
                 res = cal_session.run_calibration(
@@ -2090,6 +2110,7 @@ class QuickCalGUI:
 
         # Variables for Global Settings
         self.output_dir = tk.StringVar()
+        self.calibration_area = tk.StringVar()
         self.ctd_file = tk.StringVar()
         self.sphere_size = tk.DoubleVar(value=38.1)
         self.sphere_mat = tk.StringVar(value="Tungsten carbide")
@@ -2173,6 +2194,17 @@ class QuickCalGUI:
         f1.pack(fill=tk.X, padx=10, pady=5)
         
         self.create_file_entry(f1, "Output Directory:", self.output_dir, True)
+
+        calibration_area_frame = ttk.Frame(f1)
+        calibration_area_frame.pack(fill=tk.X, pady=2)
+        ttk.Label(calibration_area_frame, text="Calibration Area:", width=20, anchor="e").pack(side=tk.LEFT)
+        ttk.Entry(
+            calibration_area_frame,
+            textvariable=self.calibration_area,
+            width=40,
+            validate="key",
+            validatecommand=(self.root.register(lambda proposed: len(proposed) <= 100), "%P"),
+        ).pack(side=tk.LEFT, padx=5)
 
         env_frame = ttk.Frame(f1)
         env_frame.pack(fill=tk.X, pady=2)
@@ -2857,6 +2889,7 @@ class QuickCalGUI:
     def generate_config_dict(self):
         config = {
             'output_directory': self.output_dir.get(),
+            'calibration_area': self.calibration_area.get(),
             'default_ctd': self.ctd_file.get(),
             'bad_data_regions_file': self.bad_data_regions_file.get(),
             'default_sphere_size': self.sphere_size.get(),
@@ -2886,6 +2919,7 @@ class QuickCalGUI:
             config = {
                 'calibration_mode': CONFIG_MODE_AVO,
                 'output_directory': self.output_dir.get(),
+                'calibration_area': self.calibration_area.get(),
                 'default_ctd': self.ctd_file.get(),
                 'bad_data_regions_file': self.bad_data_regions_file.get(),
                 'environment_settings': {
@@ -2911,6 +2945,7 @@ class QuickCalGUI:
             self.raw_input_directory = str(config.get('raw_input_directory', '') or '').strip()
             
             self.output_dir.set(config.get('output_directory', ''))
+            self.calibration_area.set(str(config.get('calibration_area', '') or ''))
             self.ctd_file.set(config.get('default_ctd', ''))
             self.bad_data_regions_file.set(config.get('bad_data_regions_file', ''))
 

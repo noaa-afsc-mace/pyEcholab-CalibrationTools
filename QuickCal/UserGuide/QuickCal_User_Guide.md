@@ -42,7 +42,18 @@ Open the vessel-specific template (e.g., `QuickCal - Dyson Template.yml`) in a t
 ### Under "Channel definitions and parameters"
 
 1. For each listed channel, find the `sphere_range` setting and update it to reflect the range of the sphere from the transducer face in meters. If you haven't hung the sphere yet or are unsure if this value will change, put an initial value into this spot, which can be modified later.
-2. For each channel, add the appropriate raw files to the `raw_files` list. You can type exact file names or use wildcards (e.g., `['*.raw']`) to include the entire directory or groups of files from a certain day/time (e.g., `['*D20260806*.raw']`). File names should be included as a list of strings within the brackets, e.g., `['file1.raw', 'file2.raw']`. If you did not set `raw_input_directory` (step 3, above), each file must include the complete path.
+2. For each channel, add the appropriate raw files to the `raw_files` list. You can type exact file names or use wildcards (e.g., `*.raw`) to include the entire directory or groups of files from a certain day/time (e.g., `*D20260806*.raw`). File names should be included as a list of strings within the brackets, e.g., 
+```
+raw_files: [file1.raw, file2.raw]
+``` 
+or as a hyphenated list, e.g.,
+```
+raw_files:
+- file1.raw
+- file2.raw 
+```
+
+If you did not set `raw_input_directory` (step 3, above), each file must include the complete path.
 3. If necessary, make any additional channel-specific modifications, such as overriding the default sphere size or target strength settings.
 4. Save the modified `.yml` file to the cruise folder's calibration folder.
 5. Click the **Load Config (YAML)** button at the top of the QuickCal window and load the file you just created.
@@ -60,8 +71,9 @@ The QuickCal GUI provides a visual interface for updating a template instead of 
 ### Configure Global Definitions
 
 1. **Output Directory:** Click the **Browse** button next to "Output Directory" to select the folder where results will be saved.
-2. **Environmental Data:** Click **Browse** next to the CTD File entry to select your `.cnv` or `.csv` file.
-3. **Global Calibration Parameters:** Verify that the "Default Sphere Size (mm)", "Sphere Material", "Range Tolerance (m)", and "TS Tolerance (dB)" match your calibration sphere and desired parameters.
+2. **Calibration Area (optional):** Provide a geographic location for the calibration.
+3. **Environmental Data:** Click **Browse** next to the CTD File entry to select your `.cnv` or `.csv` file.
+4. **Global Calibration Parameters:** Verify that the "Default Sphere Size (mm)", "Sphere Material", "Range Tolerance (m)", and "TS Tolerance (dB)" match your calibration sphere and desired parameters.
 
 ### Configure Channel Settings
 
@@ -94,6 +106,9 @@ A folder called `calibration_output` will be created in the specified output dir
 The results of the calibration will be saved in the form of a channel-by-channel CSV file. The datetime in the file name will indicate when the calibration was run and is not related to the time of the data collection. The columns of the CSV file are:
 
 * `calibration_id`: Unique timestamp to the calibration matching the original output filename
+* `calibration_area`: User-defined calibration area
+* `latitude`: Latitude of first ping at start of calibration
+* `longitude`: Longitude of first ping at start of calibration
 * `frequency`: Channel frequency
 * `channel_id`: EK80 channel ID, containing the transceiver and transducer information
 * `on_axis_start_time`: Time of first on-axis ping included
